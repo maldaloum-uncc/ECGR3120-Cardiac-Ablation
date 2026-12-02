@@ -1,0 +1,13 @@
+function settings = AblationSettings(varargin)
+%ABLATIONSETTINGS Sphere at the planar blood/myocardium interface (z = 0).
+% ECGR 3120 | Mohammad Aldaloum, Hosam Alhabashi, and Lulu Alrasheed
+c = emlab.constants();
+settings = struct('electrode_radius', c.ELECTRODE_RADIUS, 'depth', c.ELECTRODE_RADIUS, ...
+    'voltage', c.ABLATION_VOLTAGE, 'sigma_myocardium', c.SIGMA_MYOCARDIUM, ...
+    'sigma_blood', c.SIGMA_BLOOD, 'domain_radius', c.DOMAIN_RADIUS, ...
+    'domain_half_height', c.DOMAIN_HALF_HEIGHT, 'cells_per_tip_radius', c.CELLS_PER_TIP_RADIUS, ...
+    'lesion_threshold', c.LESION_THRESHOLD);
+settings = emlab.geometry_options(settings, varargin{:});
+settings.cell_size = settings.electrode_radius / settings.cells_per_tip_radius;
+settings.electrode_centre_z = settings.electrode_radius - settings.depth;
+end
